@@ -26,6 +26,7 @@ for i in range(len (liste)) :
     print((liste[i][0] ))
     #cur.execute("INSERT INTO eleves (nom, classe) VALUES (?, ?) ;", (liste[i][0], liste[i][1], ))
     cur.execute("INSERT INTO participe (id_course,id_eleves) VALUES ((SELECT id_course FROM course),(SELECT id_eleves FROM eleves) ) ;")
+    #cur.execute("INSERT INTO participe ((id_course,id_eleves) VALUES ("+course+", ) ;") <-- Il faudra faire une autre remplissageTableCourse.py qui remplie la table directement avec la BDD
 
     
     conn.commit()
