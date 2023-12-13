@@ -14,7 +14,7 @@ def main():
     tps = 0
 
     while True:
-        screen.fill(pygame.Color('grey12'))
+        screen.fill(pygame.Color('cyan'))
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -39,7 +39,7 @@ def main():
         seconds = int(ticks / 1000 % 60)
         minutes = int(ticks / 60000 % 24)
         chrono = '{minutes:02d}:{seconds:02d}:{millis:02d}'.format(minutes=minutes, millis=millis, seconds=seconds)
-        font.render_to(screen, (100, 100), chrono, pygame.Color('dodgerblue'))
+        font.render_to(screen, (100, 100), chrono, pygame.Color('black'))
         pygame.display.flip()
         clock.tick(60)
 
