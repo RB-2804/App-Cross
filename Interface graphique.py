@@ -48,12 +48,25 @@ def create_b(surface, x, y, largeur, hauteur, couleur_bord, texte, couleur_texte
     text = font.render(texte, True, couleur_texte)
     surface.blit(text, (x + largeur // 2 - text.get_width() // 2, y + hauteur // 2 - text.get_height() // 2))
     
+    
 
 # fonction pour creer une zone de texte
 def create_tb(surface, x, y, largeur, hauteur, texte, couleur_texte, taille_police):
     font = pygame.font.Font(None, taille_police)
     text = font.render(texte, True, couleur_texte)  
     surface.blit(text, (x, y))
+
+# fonction pour afficher l'ecran
+def affichage (a, b, c, d):
+    screen.fill(bckgr_color)
+    create_b(screen, bt_accueil[0], bt_accueil[1], bt_accueil[2], bt_accueil[3], a, "Accueil", noir, 36)
+    create_b(screen, bt_inscriptions[0], bt_inscriptions[1], bt_inscriptions[2], bt_inscriptions[3], b, "Inscriptions", noir, 36)
+    create_b(screen, bt_resultarrival[0], bt_resultarrival[1], bt_resultarrival[2], bt_resultarrival[3], c, "Départ", noir, 36)
+    create_b(screen, bt_classements[0], bt_classements[1], bt_classements[2], bt_classements[3], d, "Course", noir, 36)
+    
+def selectionner(nom, valeur):
+    create_tb(screen, 50, 150, largeur - 200, longueur - 200, (nom, " :"), blanc, 32)
+    create_b(screen, 150, 150, 200, 25, gris, (valeur, " :"), gris_fonce, 28)
 
 """
  #chrono de depart de course 
@@ -146,32 +159,18 @@ while True :
     
         if etat == accueil_sc : 
             
-            screen.fill(bckgr_color)
-            
-            #boutons 
-            create_b(screen, bt_accueil[0], bt_accueil[1], bt_accueil[2], bt_accueil[3], bckgr_color, "Accueil", noir, 36)
-            create_b(screen, bt_inscriptions[0], bt_inscriptions[1], bt_inscriptions[2], bt_inscriptions[3], gris, "Inscriptions", noir, 36)
-            create_b(screen, bt_resultarrival[0], bt_resultarrival[1], bt_resultarrival[2], bt_resultarrival[3], gris, "Départ", noir, 36)
-            create_b(screen, bt_classements[0], bt_classements[1], bt_classements[2], bt_classements[3], gris, "Course", noir, 36)
+            affichage(bckgr_color, gris, gris, gris)
 
             #instructions 
             
             create_tb(screen, 100, 100, largeur - 200, longueur - 200, "Bienvenue sur notre application", blanc, 32)
-            
-            #pygame.display.update()
 
 
 
 
         elif etat == inscriptions_sc : 
             
-            screen.fill(bckgr_color)
-            
-            #boutons
-            create_b(screen, bt_accueil[0], bt_accueil[1], bt_accueil[2], bt_accueil[3], gris, "Accueil", noir, 36)
-            create_b(screen, bt_inscriptions[0], bt_inscriptions[1], bt_inscriptions[2], bt_inscriptions[3], bckgr_color, "Inscriptions", noir, 36)
-            create_b(screen, bt_resultarrival[0], bt_resultarrival[1], bt_resultarrival[2], bt_resultarrival[3], gris, "Départ", noir, 36)
-            create_b(screen, bt_classements[0], bt_classements[1], bt_classements[2], bt_classements[3], gris, "Course", noir, 36)
+            affichage(gris, bckgr_color, gris, gris)
            
             #données nom
             create_tb(screen, 50, 100, largeur - 200, longueur - 200, "Nom :", blanc, 32)
@@ -227,6 +226,10 @@ while True :
             if 600 < mouse_x < 875 and 320 < mouse_y < 345:
                 if event.type == pygame.MOUSEBUTTONDOWN : 
                     insc_save = True
+                    nom_el = ""
+                    prenom_el = ""
+                    classe_el = ""
+                    genre_el = ""
                     
                     if insc_save: 
                         nom = ""
@@ -235,22 +238,14 @@ while True :
                         genre = "Choisissez une option"
                         coul = gris 
             
-            
-           
-            #pygame.display.update()
+        
             
             
         elif etat == depart_sc : 
             
-            screen.fill(bckgr_color)
+            affichage( gris, gris, bckgr_color, gris)
             
-            #boutons
-            create_b(screen, bt_accueil[0], bt_accueil[1], bt_accueil[2], bt_accueil[3], gris, "Accueil", noir, 36)
-            create_b(screen, bt_inscriptions[0], bt_inscriptions[1], bt_inscriptions[2], bt_inscriptions[3], gris, "Inscriptions", noir, 36)
-            create_b(screen, bt_resultarrival[0], bt_resultarrival[1], bt_resultarrival[2], bt_resultarrival[3], bckgr_color, "Départ", noir, 36)
-            create_b(screen, bt_classements[0], bt_classements[1], bt_classements[2], bt_classements[3], gris, "Course", noir, 36)
-            
-            
+            """
             clock = pygame.time.Clock()
             font = pygame.freetype.SysFont(None, 34)
             font.origin = True
@@ -280,22 +275,18 @@ while True :
             chrono = '{minutes:02d}:{seconds:02d}:{millis:02d}'.format(minutes=minutes, millis=millis, seconds=seconds)
             font.render_to(screen, (100, 100), chrono, pygame.Color('black'))
             clock.tick(60)
-            
+            """
             
         
         
         
         elif etat == course_sc : 
                 
-            screen.fill(bckgr_color)
+            affichage(gris, gris, gris, bckgr_color)
             
-            #boutons
-            create_b(screen, bt_accueil[0], bt_accueil[1], bt_accueil[2], bt_accueil[3], gris, "Accueil", noir, 36)
-            create_b(screen, bt_inscriptions[0], bt_inscriptions[1], bt_inscriptions[2], bt_inscriptions[3], gris, "Inscriptions", noir, 36)
-            create_b(screen, bt_resultarrival[0], bt_resultarrival[1], bt_resultarrival[2], bt_resultarrival[3], gris, "Départ", noir, 36)
-            create_b(screen, bt_classements[0], bt_classements[1], bt_classements[2], bt_classements[3], bckgr_color, "Course", noir, 36)
-            
-            #pygame.display.update()
+
+
+
 
     pygame.display.update()
 
