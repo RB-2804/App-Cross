@@ -7,6 +7,7 @@ Created on Mon Oct 23 14:36:32 2023
 import pygame
 
 
+
 # screen window 
 pygame.init()
 largeur = 1280
@@ -17,7 +18,7 @@ pygame.display.set_caption('App pour le Cross')
 # background color 
 bckgr_color = (103, 146, 149)
 screen.fill(bckgr_color)
-pygame.display.flip()
+
 
 # colors 
 noir = (0, 0, 0)
@@ -68,47 +69,7 @@ def selectionner(nom, valeur):
     create_tb(screen, 50, 150, largeur - 200, longueur - 200, (nom, " :"), blanc, 32)
     create_b(screen, 150, 150, 200, 25, gris, (valeur, " :"), gris_fonce, 28)
 
-"""
- #chrono de depart de course 
-def chrono():
-     global tps
-     clock = pygame.time.Clock()
-     font = pygame.freetype.SysFont(None, 34)
-     font.origin = True
 
-     running = False
-     depart_ticks = 0
-     tps = 0
-
-     while True:
-         for event in pygame.event.get():
-             if event.type == pygame.QUIT:
-                 pygame.quit()
-                 return
-             elif event.type == pygame.KEYDOWN:
-                 if event.key == pygame.K_SPACE:
-                     running = not running
-                     if running:
-                         depart_ticks = pygame.time.get_ticks() - tps
-                 if event.key == pygame.K_r and running != True:
-                     running = False
-                     depart_ticks = 0
-                     tps = 0
-         if running:
-             ticks = pygame.time.get_ticks() - depart_ticks
-             tps = ticks
-         else:
-             ticks = tps
-
-         millis = ticks % 1000
-         seconds = int(ticks / 1000 % 60)
-         minutes = int(ticks / 60000 % 24)
-         chrono = '{minutes:02d}:{seconds:02d}:{millis:02d}'.format(minutes=minutes, millis=millis, seconds=seconds)
-         font.render_to(screen, (100, 100), chrono, pygame.Color('black'))
-         pygame.display.update()
-         clock.tick(60)
-
-"""
 
 ###########variables 
 etat = accueil_sc
@@ -163,7 +124,7 @@ while True :
 
             #instructions 
             
-            create_tb(screen, 100, 100, largeur - 200, longueur - 200, "Bienvenue sur notre application", blanc, 32)
+            create_tb(screen, 450, 200, largeur - 200, longueur - 200, "Cross It !", blanc, 103)
 
 
 
@@ -190,11 +151,10 @@ while True :
             create_tb(screen, 50, 250, largeur - 200, longueur - 200, "Genre :", blanc, 32)
             create_b(screen, 150, 250, 225, 25, coul, genre, gris_fonce, 28)
             create_b(screen, 370, 250, 25, 25, gris, "v", gris_fonce, 28)
-            
-            
-            
-            
-            
+        
+        
+        
+        
             #menu dépliant 
             if choix :
                 create_b(screen, 210, 275, 200, 25, gris, "Féminin", gris_fonce, 28)
@@ -221,7 +181,7 @@ while True :
                         
                 
             #bouton enregistrer
-            create_b(screen, 600, 320, 225, 25, blanc, "Enregistrer", gris_fonce, 28)
+            create_b(screen, 600, 300, 225, 25, blanc, "Enregistrer", gris_fonce, 28)
             
             if 600 < mouse_x < 875 and 320 < mouse_y < 345:
                 if event.type == pygame.MOUSEBUTTONDOWN : 
@@ -239,43 +199,19 @@ while True :
                         coul = gris 
             
         
+            #importer un fichier
+            create_tb(screen, 0, 400, largeur - 200, longueur - 200, " --------------------------------------------------------------------------------------- ou ---------------------------------------------------------------------------------------", gris, 32)
+            create_b(screen, 520, 500, 225, 25, blanc, "Importer un fichier", gris_fonce, 32)
+            
+            if 520 < mouse_x < 750 and 500 < mouse_y < 525 : 
+                pass
             
             
         elif etat == depart_sc : 
             
             affichage( gris, gris, bckgr_color, gris)
             
-            """
-            clock = pygame.time.Clock()
-            font = pygame.freetype.SysFont(None, 34)
-            font.origin = True
-
-            running = False
-            depart_ticks = 0
-            tps = 0
-                        
-            if event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_SPACE:
-                    running = not running
-                    if running:
-                        depart_ticks = pygame.time.get_ticks() - tps
-                    if event.key == pygame.K_r and running != True:
-                        running = False
-                        depart_ticks = 0
-                        tps = 0
-            if running:
-                ticks = pygame.time.get_ticks() - depart_ticks
-                tps = ticks
-            else:
-                ticks = tps
-
-            millis = ticks % 1000
-            seconds = int(ticks / 1000 % 60)
-            minutes = int(ticks / 60000 % 24)
-            chrono = '{minutes:02d}:{seconds:02d}:{millis:02d}'.format(minutes=minutes, millis=millis, seconds=seconds)
-            font.render_to(screen, (100, 100), chrono, pygame.Color('black'))
-            clock.tick(60)
-            """
+            
             
         
         
