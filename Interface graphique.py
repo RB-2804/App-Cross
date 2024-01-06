@@ -1,3 +1,10 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Thu Jan  4 10:58:26 2024
+
+@author: Sania_Mattan
+"""
+
 """
 Created on Mon Oct 23 14:36:32 2023
 
@@ -17,7 +24,7 @@ pygame.display.set_caption('App pour le Cross')
 
 # background color 
 bckgr_color = (103, 146, 149)
-screen.fill(bckgr_color)
+#pygame.display.flip()
 
 
 # colors 
@@ -48,8 +55,6 @@ def create_b(surface, x, y, largeur, hauteur, couleur_bord, texte, couleur_texte
     font = pygame.font.Font(None, taille_text)
     text = font.render(texte, True, couleur_texte)
     surface.blit(text, (x + largeur // 2 - text.get_width() // 2, y + hauteur // 2 - text.get_height() // 2))
-    
-    
 
 # fonction pour creer une zone de texte
 def create_tb(surface, x, y, largeur, hauteur, texte, couleur_texte, taille_police):
@@ -65,21 +70,25 @@ def affichage (a, b, c, d):
     create_b(screen, bt_resultarrival[0], bt_resultarrival[1], bt_resultarrival[2], bt_resultarrival[3], c, "Départ", noir, 36)
     create_b(screen, bt_classements[0], bt_classements[1], bt_classements[2], bt_classements[3], d, "Course", noir, 36)
     
-def selectionner(nom, valeur):
-    create_tb(screen, 50, 150, largeur - 200, longueur - 200, (nom, " :"), blanc, 32)
-    create_b(screen, 150, 150, 200, 25, gris, (valeur, " :"), gris_fonce, 28)
 
 
 
-###########variables 
+
+
+########### variables ###########
 etat = accueil_sc
-choix = False 
 genre = "Choisissez une option"
-insc_save = False 
 coul = gris 
 nom = ""
 prenom = ""
 classe = ""
+genre_participant = "genre"
+
+choix = False 
+choix2 = False
+depart = False
+insc_save = False 
+inputt = False
 
 
 # game loop
@@ -112,11 +121,19 @@ while True :
                 etat = course_sc
             
             
-            #menu depliant dans inscription 
-            if  (375 < mouse_x < 400 and 250 < mouse_y < 275) :
-                choix = not choix 
-                
-
+            #menu depliant dans inscription pour choisir un genre
+            if  (370 < mouse_x < 400 and 250 < mouse_y < 275) :
+                choix = not choix  
+            
+            #menu depliant dans depart pour choisir une course
+            if (375 < mouse_x < 400 and 100 < mouse_y < 125) : 
+                depart = not depart 
+            
+            #menu dépliant dans course pour choisir le genre qui participe a la course 
+            if  (525 < mouse_x < 550 and 200 < mouse_y < 225) :
+                choix2 = not choix2
+            
+            
     
         if etat == accueil_sc : 
             
@@ -124,12 +141,12 @@ while True :
 
             #instructions 
             
-            create_tb(screen, 450, 200, largeur - 200, longueur - 200, "Cross It !", blanc, 103)
+            create_tb(screen, 450, 200, largeur - 200, longueur - 200, "Cross iT !", blanc, 103)
+            
+        
 
 
-
-
-        elif etat == inscriptions_sc : 
+        if etat == inscriptions_sc : 
             
             affichage(gris, bckgr_color, gris, gris)
            
@@ -152,8 +169,8 @@ while True :
             create_b(screen, 150, 250, 225, 25, coul, genre, gris_fonce, 28)
             create_b(screen, 370, 250, 25, 25, gris, "v", gris_fonce, 28)
         
-        
-        
+    
+    
         
             #menu dépliant 
             if choix :
@@ -205,22 +222,75 @@ while True :
             
             if 520 < mouse_x < 750 and 500 < mouse_y < 525 : 
                 pass
+            #importer un fichier 
             
             
-        elif etat == depart_sc : 
+        if etat == depart_sc : 
             
             affichage( gris, gris, bckgr_color, gris)
             
+            # CHOISIR UNE COURSE
             
+            create_tb(screen, 50, 100, largeur - 200, longueur - 200, "Choisir une course :", blanc, 32)
+            create_b(screen, 300, 100, 225, 25, coul, "choisir", gris_fonce, 28)
+            create_b(screen, 525, 100, 25, 25, gris, "v", gris_fonce, 28)
             
+            #if depart : 
+                
+                #for num in range ("SELECT DISTINCT course FROM course"):
+                    
+                #choisir la course a partir du nombre de course qu'il y a dans la BDD
         
         
         
-        elif etat == course_sc : 
+        if etat == course_sc : 
                 
             affichage(gris, gris, gris, bckgr_color)
             
+                       
+            
+            
+            create_tb(screen, 50, 100, largeur - 200, longueur - 200, "Nom de la course :", blanc, 32)
+            create_b(screen, 300, 100, 225, 25, gris, "nom", gris_fonce, 28)
+            
+            nom_nvcourse = ""
+            
+            create_tb(screen, 50, 150, largeur - 200, longueur - 200, "Classe participante :", blanc, 32)
+            create_b(screen, 300, 150, 225, 25, gris, "classe", gris_fonce, 28)
+            
+            classe_participant = ""
+            
+            
+            
+            
+            create_tb(screen, 50, 200, largeur - 200, longueur - 200, "Genre participante :", blanc, 32)
+            create_b(screen, 300, 200, 225, 25, coul, genre_participant, gris_fonce, 28)
+            create_b(screen, 525, 200, 25, 25, gris, "v", gris_fonce, 28)
+            
+            
+        
+            #menu dépliant 
+            if choix2 :
+                create_b(screen, 350, 225, 200, 25, gris, "Féminin", gris_fonce, 28)
+                create_b(screen, 350, 250, 200, 25, gris, "Masculin", gris_fonce, 28)
+                
+                mouse_x, mouse_y = pygame.mouse.get_pos()
+                
+                if  350 < mouse_x < 550 and 225 < mouse_y < 250:
+                    create_b(screen, 350, 225, 200, 25, blanc, "Féminin", gris_fonce, 28) #devient blanc en survolant 
+                    
+                    if event.type == pygame.MOUSEBUTTONDOWN : 
+                        genre_participant = "Féminin"
+                        coul = blanc 
+                        choix2 = not choix2
 
+                if 350 < mouse_x < 550 and 250 < mouse_y < 275:
+                    create_b(screen, 350, 250, 200, 25, blanc, "Masculin", gris_fonce, 28) #devient blanc en survolant 
+                    
+                    if event.type == pygame.MOUSEBUTTONDOWN : 
+                        genre_participant = "Masculin"
+                        coul = blanc 
+                        choix2 = not choix2
 
 
 
