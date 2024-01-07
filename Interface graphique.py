@@ -11,7 +11,7 @@ Created on Mon Oct 23 14:36:32 2023
 @author: Sania_Mattan
 """
 
-import pygame
+import pygame 
 
 
 
@@ -77,18 +77,27 @@ def affichage (a, b, c, d):
 
 ########### variables ###########
 etat = accueil_sc
-genre = "Choisissez une option"
-coul = gris 
-nom = ""
-prenom = ""
-classe = ""
-genre_participant = "genre"
+coul = gris
+
+nom_insc = "entrez un nom"
+prenom_insc = "entrez un prénom"
+classe_insc = "entrez une classe"
+genre_insc = "choisissez une option"
+
+nom_cour = "entrez un nom"
+classe_cour = "entrez une classe"
+genre_cour = "choisissez un genre"
+
+
+
+
 
 choix = False 
 choix2 = False
 depart = False
 insc_save = False 
 inputt = False
+course_save = False 
 
 
 # game loop
@@ -141,9 +150,13 @@ while True :
 
             #instructions 
             
-            create_tb(screen, 450, 200, largeur - 200, longueur - 200, "Cross iT !", blanc, 103)
+            create_tb(screen, 450, 100, largeur - 200, longueur - 200, "Cross iT !", blanc, 103)
             
-        
+            #les images
+            fond = pygame.image.load('cross.jpg')
+            fond = fond.convert()
+            
+            screen.blit(fond,(130,200))
 
 
         if etat == inscriptions_sc : 
@@ -152,21 +165,21 @@ while True :
            
             #données nom
             create_tb(screen, 50, 100, largeur - 200, longueur - 200, "Nom :", blanc, 32)
-            nom = create_b(screen, 150, 100, 200, 25, gris, "Entrez un nom", gris_fonce, 28)
+            nom = create_b(screen, 150, 100, 200, 25, gris, nom_insc, gris_fonce, 28)
             
             user_text_nom = ''
             
             #données prénom
             create_tb(screen, 50, 150, largeur - 200, longueur - 200, "Prénom :", blanc, 32)
-            create_b(screen, 150, 150, 200, 25, gris, "Entrez un prénom", gris_fonce, 28)
+            create_b(screen, 150, 150, 200, 25, gris, prenom_insc, gris_fonce, 28)
             
             #données classe
             create_tb(screen, 50, 200, largeur - 200, longueur - 200, "Classe :", blanc, 32)
-            create_b(screen, 150, 200, 200, 25, gris, "Entrez une classe", gris_fonce, 28)
+            create_b(screen, 150, 200, 200, 25, gris, classe_insc, gris_fonce, 28)
             
             #données genre
             create_tb(screen, 50, 250, largeur - 200, longueur - 200, "Genre :", blanc, 32)
-            create_b(screen, 150, 250, 225, 25, coul, genre, gris_fonce, 28)
+            create_b(screen, 150, 250, 225, 25, coul, genre_insc, gris_fonce, 28)
             create_b(screen, 370, 250, 25, 25, gris, "v", gris_fonce, 28)
         
     
@@ -183,7 +196,7 @@ while True :
                     create_b(screen, 210, 275, 200, 25, blanc, "Féminin", gris_fonce, 28) #devient blanc en survolant 
                     
                     if event.type == pygame.MOUSEBUTTONDOWN : 
-                        genre = "Féminin"
+                        genre_insc = "Féminin"
                         coul = blanc 
                         choix = not choix
 
@@ -191,7 +204,7 @@ while True :
                     create_b(screen, 210, 300, 200, 25, blanc, "Masculin", gris_fonce, 28) #devient blanc en survolant 
                     
                     if event.type == pygame.MOUSEBUTTONDOWN : 
-                        genre = "Masculin"
+                        genre_insc = "Masculin"
                         coul = blanc 
                         choix = not choix
                 
@@ -200,20 +213,21 @@ while True :
             #bouton enregistrer
             create_b(screen, 600, 300, 225, 25, blanc, "Enregistrer", gris_fonce, 28)
             
-            if 600 < mouse_x < 875 and 320 < mouse_y < 345:
+            if 600 < mouse_x < 875 and 300 < mouse_y < 325:
                 if event.type == pygame.MOUSEBUTTONDOWN : 
-                    insc_save = True
+                    insc_save = not insc_save
                     nom_el = ""
                     prenom_el = ""
                     classe_el = ""
                     genre_el = ""
                     
                     if insc_save: 
-                        nom = ""
-                        prenom = ""
-                        classe = ""
-                        genre = "Choisissez une option"
+                        nom_insc = "entrez un nom"
+                        prenom_insc = "entrez un prénom"
+                        classe_insc = "entrez une classe"
+                        genre_insc = "Choisissez une option"
                         coul = gris 
+                        insc_save = not insc_save
             
         
             #importer un fichier
@@ -251,20 +265,27 @@ while True :
             
             
             create_tb(screen, 50, 100, largeur - 200, longueur - 200, "Nom de la course :", blanc, 32)
-            create_b(screen, 300, 100, 225, 25, gris, "nom", gris_fonce, 28)
+            create_b(screen, 300, 100, 225, 25, gris, nom_cour, gris_fonce, 28)
             
             nom_nvcourse = ""
             
             create_tb(screen, 50, 150, largeur - 200, longueur - 200, "Classe participante :", blanc, 32)
-            create_b(screen, 300, 150, 225, 25, gris, "classe", gris_fonce, 28)
+            create_b(screen, 300, 150, 225, 25, gris, classe_cour, gris_fonce, 28)
             
             classe_participant = ""
             
+            create_b(screen, 545, 150, 25, 25, blanc, "i", gris_fonce, 28)
             
+            mouse_x, mouse_y = pygame.mouse.get_pos()
+            
+            if  545 < mouse_x < 570 and 150 < mouse_y < 175:
+                if event.type == pygame.MOUSEMOTION : 
+                    create_b(screen, 570, 150, 250, 40, gris_fonce, "CM2 / 6e / 2nd / 1ere / Tle", blanc, 28)
+
             
             
             create_tb(screen, 50, 200, largeur - 200, longueur - 200, "Genre participante :", blanc, 32)
-            create_b(screen, 300, 200, 225, 25, coul, genre_participant, gris_fonce, 28)
+            create_b(screen, 300, 200, 225, 25, coul, genre_cour, gris_fonce, 28)
             create_b(screen, 525, 200, 25, 25, gris, "v", gris_fonce, 28)
             
             
@@ -280,7 +301,7 @@ while True :
                     create_b(screen, 350, 225, 200, 25, blanc, "Féminin", gris_fonce, 28) #devient blanc en survolant 
                     
                     if event.type == pygame.MOUSEBUTTONDOWN : 
-                        genre_participant = "Féminin"
+                        genre_cour = "Féminin"
                         coul = blanc 
                         choix2 = not choix2
 
@@ -288,10 +309,27 @@ while True :
                     create_b(screen, 350, 250, 200, 25, blanc, "Masculin", gris_fonce, 28) #devient blanc en survolant 
                     
                     if event.type == pygame.MOUSEBUTTONDOWN : 
-                        genre_participant = "Masculin"
+                        genre_cour = "Masculin"
                         coul = blanc 
                         choix2 = not choix2
 
+            
+            #bouton enregistrer
+            create_b(screen, 600, 300, 225, 25, blanc, "Enregistrer", gris_fonce, 28)
+            
+            if 600 < mouse_x < 875 and 300 < mouse_y < 325:
+                if event.type == pygame.MOUSEBUTTONDOWN : 
+                    course_save = not course_save
+                    nom_course = ""
+                    classe_course = ""
+                    genre_course = ""
+                    
+                    if course_save: 
+                        nom_cour = "entrez un nom"
+                        classe_cour = "entrez une classe"
+                        genre_cour = "choisissez un genre"
+                        coul = gris 
+                        course_save = not course_save
 
 
     pygame.display.update()
