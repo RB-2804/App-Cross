@@ -1,0 +1,77 @@
+import tkinter as tk
+from tkinter import ttk
+
+def bouton1_action():
+    print("Bouton 1 cliqué")
+
+def bouton2_action():
+    print("Bouton 2 cliqué")
+
+def create_tab(tab_name):
+    tab = ttk.Frame(tab_control)
+    tab_control.add(tab, text=tab_name)
+
+    # Création d'une grille pour aligner les éléments
+    tab.columnconfigure(0, weight=1)
+    tab.columnconfigure(1, weight=1)
+
+    # Création d'une étiquette (label) et d'une entrée de texte (Entry) pour id_course
+    label_id_course = ttk.Label(tab, text="id_course:")
+    label_id_course.grid(row=0, column=0, padx=5, pady=5, sticky="w")
+
+    texte_id_course = ttk.Entry(tab)
+    texte_id_course.grid(row=0, column=1, padx=5, pady=5, sticky="we")
+
+    # Création de trois étiquettes (labels) et de trois entrées de texte (Entries) supplémentaires
+    for i in range(3):
+        label_texte = ttk.Label(tab, text=f"Nouvel input {i + 1}:")
+        label_texte.grid(row=i + 1, column=0, padx=5, pady=5, sticky="w")
+
+        texte_input = ttk.Entry(tab)
+        texte_input.grid(row=i + 1, column=1, padx=5, pady=5, sticky="we")
+
+    # Création d'une combobox (Combobox)
+    label_combo = ttk.Label(tab, text="Choix:")
+    label_combo.grid(row=4, column=0, padx=5, pady=5, sticky="w")
+
+    options = ["Option 1", "Option 2", "Option 3"]
+    combo_box = ttk.Combobox(tab, values=options)
+    combo_box.set(options[0])  # Définir la valeur par défaut
+    combo_box.grid(row=4, column=1, padx=5, pady=5, sticky="we")
+
+    # Création des boutons avec des étiquettes associées
+    label_bouton1 = ttk.Label(tab, text="Bouton 1:")
+    label_bouton1.grid(row=5, column=0, padx=5, pady=5, sticky="w")
+
+    bouton1 = ttk.Button(tab, text="Cliquez ici", command=bouton1_action)
+    bouton1.grid(row=5, column=1, padx=5, pady=5, sticky="we")
+
+    label_bouton2 = ttk.Label(tab, text="Bouton 2:")
+    label_bouton2.grid(row=6, column=0, padx=5, pady=5, sticky="w")
+
+    bouton2 = ttk.Button(tab, text="Cliquez ici", command=bouton2_action)
+    bouton2.grid(row=6, column=1, padx=5, pady=5, sticky="we")
+
+# Création de la fenêtre principale
+fenetre = tk.Tk()
+fenetre.title("Application avec Onglets")
+
+# Ajustement de la taille de la fenêtre
+fenetre.geometry("500x300")
+
+# Création de l'onglet
+tab_control = ttk.Notebook(fenetre)
+
+# Création des onglets avec leurs éléments
+create_tab(" Inscrption Course ")
+create_tab("Course")
+create_tab("Onglet 3")
+create_tab("Onglet 4")
+create_tab("Onglet 5")
+
+# Affichage de l'onglet
+tab_control.pack(expand=1, fill="both")
+
+# Boucle principale
+fenetre.mainloop()
+
