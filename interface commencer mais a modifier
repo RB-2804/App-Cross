@@ -22,35 +22,53 @@ def create_tab(tab_name):
     texte_id_course = ttk.Entry(tab)
     texte_id_course.grid(row=0, column=1, padx=5, pady=5, sticky="we")
 
-    # Création de trois étiquettes (labels) et de trois entrées de texte (Entries) supplémentaires
-    for i in range(3):
-        label_texte = ttk.Label(tab, text=f"Nouvel input {i + 1}:")
-        label_texte.grid(row=i + 1, column=0, padx=5, pady=5, sticky="w")
+    # Création d'étiquettes (labels) et d'entrées de texte (Entries) pour la date
+    label_date = ttk.Label(tab, text="heure_depart:")
+    label_date.grid(row=1, column=0, padx=5, pady=5, sticky="w")
 
-        texte_input = ttk.Entry(tab)
-        texte_input.grid(row=i + 1, column=1, padx=5, pady=5, sticky="we")
+    texte_date = ttk.Entry(tab)
+    texte_date.grid(row=1, column=1, padx=5, pady=5, sticky="we")
+
+    # Création d'étiquettes (labels) et d'entrées de texte (Entries) supplémentaires
+    label_heure_depart = ttk.Label(tab, text="nom:")
+    label_heure_depart.grid(row=2, column=0, padx=5, pady=5, sticky="w")
+
+    texte_heure_depart = ttk.Entry(tab)
+    texte_heure_depart.grid(row=2, column=1, padx=5, pady=5, sticky="we")
+
+    label_nom = ttk.Label(tab, text="distance:")
+    label_nom.grid(row=3, column=0, padx=5, pady=5, sticky="w")
+
+    texte_nom = ttk.Entry(tab)
+    texte_nom.grid(row=3, column=1, padx=5, pady=5, sticky="we")
+
+    label_distance = ttk.Label(tab, text="date:")
+    label_distance.grid(row=4, column=0, padx=5, pady=5, sticky="w")
+
+    texte_distance = ttk.Entry(tab)
+    texte_distance.grid(row=4, column=1, padx=5, pady=5, sticky="we")
 
     # Création d'une combobox (Combobox)
     label_combo = ttk.Label(tab, text="Choix:")
-    label_combo.grid(row=4, column=0, padx=5, pady=5, sticky="w")
+    label_combo.grid(row=5, column=0, padx=5, pady=5, sticky="w")
 
     options = ["Option 1", "Option 2", "Option 3"]
     combo_box = ttk.Combobox(tab, values=options)
     combo_box.set(options[0])  # Définir la valeur par défaut
-    combo_box.grid(row=4, column=1, padx=5, pady=5, sticky="we")
+    combo_box.grid(row=5, column=1, padx=5, pady=5, sticky="we")
 
     # Création des boutons avec des étiquettes associées
     label_bouton1 = ttk.Label(tab, text="Bouton 1:")
-    label_bouton1.grid(row=5, column=0, padx=5, pady=5, sticky="w")
+    label_bouton1.grid(row=6, column=0, padx=5, pady=5, sticky="w")
 
     bouton1 = ttk.Button(tab, text="Cliquez ici", command=bouton1_action)
-    bouton1.grid(row=5, column=1, padx=5, pady=5, sticky="we")
+    bouton1.grid(row=6, column=1, padx=5, pady=5, sticky="we")
 
     label_bouton2 = ttk.Label(tab, text="Bouton 2:")
-    label_bouton2.grid(row=6, column=0, padx=5, pady=5, sticky="w")
+    label_bouton2.grid(row=7, column=0, padx=5, pady=5, sticky="w")
 
     bouton2 = ttk.Button(tab, text="Cliquez ici", command=bouton2_action)
-    bouton2.grid(row=6, column=1, padx=5, pady=5, sticky="we")
+    bouton2.grid(row=7, column=1, padx=5, pady=5, sticky="we")
 
 # Création de la fenêtre principale
 fenetre = tk.Tk()
@@ -69,9 +87,11 @@ create_tab("Onglet 3")
 create_tab("Onglet 4")
 create_tab("Onglet 5")
 
+# Ajout de l'onglet "Date"
+create_tab("Date")
+
 # Affichage de l'onglet
 tab_control.pack(expand=1, fill="both")
 
 # Boucle principale
 fenetre.mainloop()
-
