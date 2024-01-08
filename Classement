@@ -1,0 +1,20 @@
+
+import sqlite3
+
+db = "BDD_Course.db"
+
+
+
+def classement(id_course, id_eleves, temps, classement):
+    print("bjr",str(id_course))
+    conn = sqlite3.connect(db)   
+    cur = conn.cursor() 
+    #cur.execute("INSERT INTO eleves (nom, classe) VALUES (?, ?) ;", (liste[i][0], liste[i][1], ))
+    cur.execute("INSERT INTO participe (id_course, id_eleves, temps,classement) VALUES ("+str(id_course)+","+str(id_eleves)+ ","+str(temps)+","+str(classement)+" ) ;")
+    conn.commit()
+    cur.close()
+    conn.close()
+
+classement (2, 57, 1.5, 10)
+classement (2, 4, 1.7, 13)
+classement (2, 70, 1.8, 14)
