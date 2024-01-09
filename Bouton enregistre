@@ -1,0 +1,65 @@
+import pygame
+import sys
+
+pygame.init()
+
+# Couleurs
+WHITE = (255, 255, 255)
+BLACK = (0, 0, 0)
+
+# Initialisation de la fenêtre
+width, height = 400, 200
+screen = pygame.display.set_mode((width, height))
+pygame.display.set_caption("Enregistrement de données")
+
+# Police de texte
+font = pygame.font.Font(None, 36)
+
+# Champ de texte
+input_rect = pygame.Rect(150, 50, 140, 32)
+color_inactive = pygame.Color('lightskyblue3')
+color_active = pygame.Color('dodgerblue2')
+color = color_inactive
+active = False
+text = ''
+text_surface = font.render(text, True, color)
+
+# Bouton d'enregistrement
+button_rect = pygame.Rect(150, 100, 100, 50)
+
+while True:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            pygame.quit()
+            sys.exit()
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            if input_rect.collidepoint(event.pos):
+                active = not active
+            else:
+                active = False
+            color = color_active if active else color_inactive
+        if event.type == pygame.KEYDOWN:
+            if active:
+                if event.key == pygame.K_RETURN:
+                    # Enregistrer les données (ici, vous pouvez ajouter votre logique d'enregistrement)
+                    print("Données enregistrées:", text)
+                    text = ''
+                elif event.key == pygame.K_BACKSPACE:
+                    text = text[:-1]
+                else:
+                    text += event.unicode
+                text_surface = font.render(text, True, color)
+
+    screen.fill(WHITE)
+
+    # Afficher le champ de texte
+    pygame.draw.rect(screen, color, input_rect, 2)
+    input_rect.w = max(200, text_surface.get_width()+10)
+    screen.blit(text_surface, (input_rect.x+5, input_rect.y+5))
+
+    # Afficher le bouton d'enregistrement
+    pygame.draw.rect(screen, BLACK, button_rect)
+    button_text = font.render("Enregistrer", True, WHITE)
+    screen.blit(button_text, (button_rect.x + 10, button_rect.y + 10))
+
+    pygame.display.flip()
