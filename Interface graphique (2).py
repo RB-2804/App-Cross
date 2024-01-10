@@ -16,6 +16,7 @@ import csv
 from tkinter import Tk
 from tkinter.filedialog import askopenfilename
 import sqlite3
+import qrcode
 
 # screen window 
 pygame.init()
@@ -49,6 +50,27 @@ inscriptions_sc = 'inscriptions'
 depart_sc = 'arrivees'
 course_sc = 'course'
 
+def remplissage_table_eleves():
+    db = "BDD.db"
+
+    with open(csv_file, 'r') as f:
+        reader = csv.reader(f, delimiter=';')
+        liste = list(reader)
+
+    conn = sqlite3.connect(db)
+
+    cur = conn.cursor()
+    cur.execute("SELECT nom FROM eleves ;")
+
+    for i in range(len(liste)):
+        cur = conn.cursor()
+        cur.execute("INSERT INTO eleves (nom, classe) VALUES (?, ?) ;", (liste[i][0], liste[i][1], ))
+
+        conn.commit()
+        cur.close()
+
+    conn.close()
+
 def select_csv_file():
     Tk().withdraw()
     filename = askopenfilename(filetypes=[("CSV Files", "*.csv")])
@@ -75,6 +97,15 @@ def affichage (a, b, c, d):
     create_b(screen, bt_resultarrival[0], bt_resultarrival[1], bt_resultarrival[2], bt_resultarrival[3], c, "Départ", noir, 36)
     create_b(screen, bt_classements[0], bt_classements[1], bt_classements[2], bt_classements[3], d, "Course", noir, 36)
 
+def qrcode():
+    id_eleves = requete("SELECT id_eleves FROM eleves")
+    prenom_eleves = requete("SELECT nom FROM eleves ")
+
+    for i in range(len(id_eleves)):
+        img = qrcode.make(id_eleves[i][0])
+        img.save(f"{prenom_eleves[i][0]}.png")
+        i = i + 1
+
 def requete(r):
     """
     E : r est de type str / la requete a éxécuter
@@ -97,6 +128,7 @@ coul = gris
 nom = ""
 prenom = ""
 classe = ""
+course = ""
 genre_participant = "genre"
 
 choix = False 
@@ -104,6 +136,9 @@ choix2 = False
 depart = False
 insc_save = False
 user_text_nom = ''
+user_text_prenom = ''
+user_text_classe = ''
+user_text_course = ''
 
 # game loop
 while True :
@@ -160,27 +195,65 @@ while True :
 
             #données nom
             create_tb(screen, 50, 100, largeur - 200, longueur - 200, "Nom :", blanc, 32)
-            create_b(screen, 150, 100, 200, 25, gris, user_text_nom, gris_fonce, 28)
+            create_b(screen, 150, 100, 200, 25, gris, "", gris_fonce, 28)
+            if user_text_nom:
+                create_b(screen, 150, 100, 200, 25, gris, user_text_nom, gris_fonce, 28)
+            elif nom:
+                create_b(screen, 150, 100, 200, 25, gris, "Entrez un nom", gris_fonce, 28)
 
             active = False
-
+            nom = True
             if 150 < mouse_x < 350 and 100 < mouse_y < 125:
                 active = True
+                nom = False
 
             if event.type == pygame.KEYDOWN and active:
                 if event.key == pygame.K_BACKSPACE:
                     user_text_nom = user_text_nom[:-1]
+                    nom = False
                 else:
                     user_text_nom += event.unicode
 
-
             #données prénom
             create_tb(screen, 50, 150, largeur - 200, longueur - 200, "Prénom :", blanc, 32)
-            create_b(screen, 150, 150, 200, 25, gris, "Entrez un prénom", gris_fonce, 28)
+            create_b(screen, 150, 150, 200, 25, gris, "", gris_fonce, 28)
+            if user_text_prenom:
+                create_b(screen, 150, 150, 200, 25, gris, user_text_prenom , gris_fonce, 28)
+            elif prenom :
+                create_b(screen, 150, 150, 200, 25, gris, "Entrez un prénom", gris_fonce, 28)
+
+            active_p = False
+            prenom = True
+            if 150 < mouse_x < 350 and 150 < mouse_y < 175:
+                active_p = True
+                prenom = False
+
+            if event.type == pygame.KEYDOWN and active_p:
+                if event.key == pygame.K_BACKSPACE:
+                    user_text_prenom = user_text_prenom[:-1]
+                else:
+                    user_text_prenom += event.unicode
+
 
             #données classe
             create_tb(screen, 50, 200, largeur - 200, longueur - 200, "Classe :", blanc, 32)
-            create_b(screen, 150, 200, 200, 25, gris, "Entrez une classe", gris_fonce, 28)
+            create_b(screen, 150, 200, 200, 25, gris, "", gris_fonce, 28)
+            if user_text_classe:
+                create_b(screen, 150, 200, 200, 25, gris, user_text_classe, gris_fonce, 28)
+            elif classe :
+                create_b(screen, 150, 200, 200, 25, gris, "Entrez une classe", gris_fonce, 28)
+
+            active_c = False
+            classe = True
+            if 150 < mouse_x < 350 and 200 < mouse_y < 225:
+                active_c = True
+                classe = False
+
+            if event.type == pygame.KEYDOWN and active_c:
+                if event.key == pygame.K_BACKSPACE:
+                    user_text_classe = user_text_classe[:-1]
+                else:
+                    user_text_classe += event.unicode
 
             #données genre
             create_tb(screen, 50, 250, largeur - 200, longueur - 200, "Genre :", blanc, 32)
@@ -219,13 +292,13 @@ while True :
             if 600 < mouse_x < 875 and 320 < mouse_y < 345:
                 if event.type == pygame.MOUSEBUTTONDOWN : 
                     insc_save = True
-                    nom_el = ""
+                    user_text_nom = ""
                     prenom_el = ""
                     classe_el = ""
                     genre_el = ""
                     
                     if insc_save: 
-                        nom = ""
+                        user_text_nom = " "
                         prenom = ""
                         classe = ""
                         genre = "Choisissez une option"
@@ -239,15 +312,17 @@ while True :
             if 520 < mouse_x < 750 and 500 < mouse_y < 525 :
                 csv_file = select_csv_file()
 
-                if csv_file:
-                    with open(csv_file, 'r') as f:
-                        reader = csv.reader(f, delimiter=';')
-                        liste = list(reader)
+                remplissage_table_eleves()
             
             
         if etat == depart_sc : 
             
             affichage( gris, gris, bckgr_color, gris)
+
+            create_b(screen, 50, 300, 225, 25, blanc, "Creer qrcode", gris_fonce, 28)
+
+            if 50 < mouse_x < 275 and 300 < mouse_y < 325:
+                qrcode()
             
             # CHOISIR UNE COURSE
             
@@ -266,22 +341,33 @@ while True :
         if etat == course_sc : 
                 
             affichage(gris, gris, gris, bckgr_color)
-            
-                       
-            
-            
+
+
             create_tb(screen, 50, 100, largeur - 200, longueur - 200, "Nom de la course :", blanc, 32)
-            create_b(screen, 300, 100, 225, 25, gris, "nom", gris_fonce, 28)
-            
-            nom_nvcourse = ""
+            create_b(screen, 300, 100, 225, 25, gris, "", gris_fonce, 28)
+            if user_text_course:
+                create_b(screen, 150, 200, 200, 25, gris, user_text_classe, gris_fonce, 28)
+            elif course:
+                create_b(screen, 300, 100, 225, 25, gris, "nom", gris_fonce, 28)
+
+            active_co = False
+            course = True
+            if 300 < mouse_x < 525 and 100 < mouse_y < 125:
+                active_co = True
+                course = False
+
+            if event.type == pygame.KEYDOWN and active_co:
+                if event.key == pygame.K_BACKSPACE:
+                    user_text_course = user_text_course[:-1]
+                else:
+                    user_text_course += event.unicode
             
             create_tb(screen, 50, 150, largeur - 200, longueur - 200, "Classe participante :", blanc, 32)
             create_b(screen, 300, 150, 225, 25, gris, "classe", gris_fonce, 28)
             
             classe_participant = ""
             
-            
-            
+
             
             create_tb(screen, 50, 200, largeur - 200, longueur - 200, "Genre participante :", blanc, 32)
             create_b(screen, 300, 200, 225, 25, coul, genre_participant, gris_fonce, 28)
