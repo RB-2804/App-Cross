@@ -11,6 +11,8 @@ def classement(id_course, id_eleves, temps, classement):
     cur = conn.cursor() 
     #cur.execute("INSERT INTO eleves (nom, classe) VALUES (?, ?) ;", (liste[i][0], liste[i][1], ))
     cur.execute("INSERT INTO participe (id_course, id_eleves, temps,classement) VALUES ("+str(id_course)+","+str(id_eleves)+ ","+str(temps)+","+str(classement)+" ) ;")
+    #qui marche pour tkinter syntax a modifier je pense#cur.execute("SELECT * FROM participe WHERE id_course=? AND id_eleves=? AND temps=? AND classement=?"
+
     conn.commit()
     cur.close()
     conn.close()
