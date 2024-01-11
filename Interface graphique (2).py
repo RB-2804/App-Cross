@@ -1,3 +1,11 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Created on Thu Jan 11 16:56:54 2024
+
+@author: llb
+"""
+
 # -*- coding: utf-8 -*-
 """
 Created on Thu Jan  4 10:58:26 2024
@@ -119,7 +127,24 @@ def requete(r):
     reponse = curseur.fetchall()
     connexion.close()
 
-    return reponse
+     return reponse
+
+def requete_insert(r):
+    """
+    E : r est de type str / la requete a éxécuter
+    S : reponse est une liste de tuple / le résultat de la requete
+    """
+    connexion = sqlite3.connect("BDD.db")
+    curseur = connexion.cursor()
+
+    curseur.execute(r)
+
+    #reponse = curseur.fetchall()
+    connexion.commit()
+    curseur.close()
+    connexion.close()
+
+    # return reponse
 
 ########### variables ###########
 etat = accueil_sc
@@ -139,6 +164,7 @@ user_text_nom = ''
 user_text_prenom = ''
 user_text_classe = ''
 user_text_course = ''
+db = "BDD.db"
 
 # game loop
 while True :
@@ -289,20 +315,13 @@ while True :
             #bouton enregistrer
             create_b(screen, 600, 300, 225, 25, blanc, "Enregistrer", gris_fonce, 28)
             
-            if 600 < mouse_x < 875 and 320 < mouse_y < 345:
+            if 600 < mouse_x < 825 and 300 < mouse_y < 325:
                 if event.type == pygame.MOUSEBUTTONDOWN : 
-                    insc_save = True
+                    print("bkj")
+                    requete("INSERT INTO eleves VALUES (1002,'raees', 'tle1');")
                     user_text_nom = ""
-                    prenom_el = ""
-                    classe_el = ""
-                    genre_el = ""
+                    user_text_classe=""
                     
-                    if insc_save: 
-                        user_text_nom = " "
-                        prenom = ""
-                        classe = ""
-                        genre = "Choisissez une option"
-                        coul = gris 
             
         
             #importer un fichier
@@ -319,7 +338,7 @@ while True :
             
             affichage( gris, gris, bckgr_color, gris)
 
-            create_b(screen, 50, 300, 225, 25, blanc, "Creer qrcode", gris_fonce, 28)
+            create_b(screen, 50, 300, 225, 25, blanc, "Créer qrcode", gris_fonce, 28)
 
             if 50 < mouse_x < 275 and 300 < mouse_y < 325:
                 qrcode()
